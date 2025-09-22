@@ -1,0 +1,167 @@
+.product-detail-container {
+  padding: 30px;
+  max-width: 1200px;
+  margin: 20px auto;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}
+
+.product-title {
+  font-size: 2.8em;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.product-rating {
+  color: #f5a623;
+  font-size: 1.2em;
+}
+
+.product-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.product-images {
+  flex: 1;
+  min-width: 300px;
+}
+
+.main-image img {
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.thumbnail-images {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.thumbnail-images img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border: 2px solid #eee;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, transform 0.2s ease;
+}
+
+.thumbnail-images img:hover {
+  border-color: #ccc;
+  transform: translateY(-2px);
+}
+
+.thumbnail-images img.active {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px #007bff;
+}
+
+.product-info {
+  flex: 2;
+  min-width: 350px;
+}
+
+.product-price {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #e44d26;
+  margin-bottom: 20px;
+}
+
+.product-description {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.product-meta p {
+  margin-bottom: 10px;
+  font-size: 1em;
+  color: #444;
+}
+
+.product-meta strong {
+  color: #333;
+}
+
+.availability.in-stock {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.availability.out-of-stock {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.reviews-section {
+  margin-top: 40px;
+  border-top: 1px solid #eee;
+  padding-top: 30px;
+}
+
+.reviews-section h3 {
+  font-size: 1.8em;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.review-card {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.reviewer-name {
+  font-weight: bold;
+  color: #007bff;
+  margin-bottom: 5px;
+}
+
+.review-comment {
+  font-style: italic;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.review-rating {
+  color: #f5a623;
+  font-size: 0.9em;
+}
+
+.loading-message {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.5em;
+  color: #777;
+}
+
+@media (max-width: 768px) {
+  .product-body {
+    flex-direction: column;
+  }
+  .product-images, .product-info {
+    min-width: unset;
+    width: 100%;
+  }
+}

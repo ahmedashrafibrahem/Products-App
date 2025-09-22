@@ -1,0 +1,63 @@
+<div class="product-detail-container" *ngIf="product">
+  <div class="product-header">
+    <h2 class="product-title">{{ product.title }}</h2>
+    <div class="product-rating">
+      <span>Rating: {{ product.rating }} / 5</span>
+    </div>
+  </div>
+
+  <div class="product-body">
+    <div class="product-images">
+      <div class="main-image">
+        <img [src]="selectedImage" alt="{{ product.title }}">
+      </div>
+      <div class="thumbnail-images">
+        @for (image of product.images; track image) {
+          <img
+            [src]="image"
+            alt="{{ product.title }} thumbnail"
+            (click)="selectImage(image)"
+            [class.active]="image === selectedImage"
+          >
+        }
+      </div>
+    </div>
+
+    <div class="product-info">
+      <p class="product-price">${{ product.price }}</p>
+      <p class="product-description">{{ product.description }}</p>
+
+      <div class="product-meta">
+        <p><strong>Availability:</strong> <span [ngClass]="{
+          'in-stock': product.availabilityStatus === 'In Stock',
+          'out-of-stock': product.availabilityStatus !== 'In Stock'
+        }">{{ product.availabilityStatus }}</span></p>
+        <p><strong>Category:</strong> {{ product.category }}</p>
+        <p><strong>Brand:</strong> {{ product.brand }}</p>
+        <div *ngIf="product.dimensions">
+          <p><strong>Dimensions:</strong> {{ product.dimensions.width }} x {{ product.dimensions.height }} x {{ product.dimensions.depth }} {{ product.dimensions.unit }}</p>
+        </div>
+      </div>
+
+      <div class="reviews-section">
+        <h3>Customer Reviews</h3>
+        <div *ngIf="product.reviews && product.reviews.length > 0; else noReviews">
+          @for (review of product.reviews; track review) {
+            <div class="review-card">
+              <p class="reviewer-name"><strong>{{ review.reviewerName }}</strong></p>
+              <p class="review-comment">"{{ review.comment }}"</p>
+              <p class="review-rating">Rating: {{ review.rating }} / 5</p>
+            </div>
+          }
+        </div>
+        <ng-template #noReviews>
+          <p>No reviews yet. Be the first to review this product!</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!product" class="loading-message">
+  <p>Loading product details...</p>
+</div>

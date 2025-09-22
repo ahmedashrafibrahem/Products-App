@@ -1,0 +1,30 @@
+<div class="product-list-container">
+  <h2>All Products</h2>
+
+  <div class="filter-section">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (input)="filterProducts()"
+      placeholder="Search products..."
+    />
+  </div>
+
+  <div class="product-grid">
+    @for (product of filteredProducts; track product.id) {
+      <div class="product-card">
+        <a [routerLink]="['/product', product.id]">
+          <img [src]="product.thumbnail" alt="{{ product.title }}">
+          <h3>{{ product.title }}</h3>
+          <p class="price">${{ product.price }}</p>
+          <p class="availability" [ngClass]="{
+            'in-stock': product.availabilityStatus === 'In Stock',
+            'out-of-stock': product.availabilityStatus !== 'In Stock'
+          }">
+            {{ product.availabilityStatus }}
+          </p>
+        </a>
+      </div>
+    }
+  </div>
+</div>
